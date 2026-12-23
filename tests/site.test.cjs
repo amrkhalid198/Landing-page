@@ -46,9 +46,9 @@ for(const P of PAGES){
    assert.equal(await page.locator('link[hreflang=en]').getAttribute('href'),ORIGIN+'en');
    for(const s of ['[property="og:image"]','[name="twitter:image"]'])assert.equal(await page.locator(s).getAttribute('content'),ORIGIN+'hero-ankle-aligned.jpg');
    assert.equal((await page.request.get(url+'hero-ankle-aligned.jpg')).status(),200);
-   assert.ok(await page.evaluate(()=>document.fonts.check('600 16px "Readex Pro"')&&document.fonts.check('20px "Bebas Neue"')));
-   assert.match(await page.locator('#hero h1').evaluate(e=>getComputedStyle(e).fontFamily),P.lang==='ar'?/^"?Beiruti/:/^"?Bebas Neue/);
-   if(P.lang==='ar')assert.ok(await page.evaluate(()=>[...document.fonts].some(f=>/Beiruti/.test(f.family)&&f.status==='loaded')));
+   assert.ok(await page.evaluate(()=>document.fonts.check('600 16px "IBM Plex Sans Arabic"')&&document.fonts.check('20px "Bebas Neue"')));
+   assert.match(await page.locator('#hero h1').evaluate(e=>getComputedStyle(e).fontFamily),P.lang==='ar'?/^"?Alexandria/:/^"?Bebas Neue/);
+   if(P.lang==='ar')assert.ok(await page.evaluate(()=>[...document.fonts].some(f=>/Alexandria/.test(f.family)&&f.status==='loaded')));
    assert.equal(await page.locator('a[href^="http:"]').count(),0);
   }finally{await context.close();}
  });

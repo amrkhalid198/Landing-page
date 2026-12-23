@@ -1,6 +1,6 @@
 :root{--obs:#0E1012;--chalk:#F5F2EC;--ember:#E8663D;--ink:#111315;color-scheme:light;scroll-behavior:smooth;scroll-padding-top:112px}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--obs);color:var(--chalk);font:500 16px/1.8 "Readex Pro",Tahoma,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--obs);color:var(--chalk);font:500 16px/1.8 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3,p,ul,ol,figure,dl,dd{margin:0}ul,ol{padding:0;list-style:none}img,video{display:block;max-width:100%;height:auto}
 button{font:inherit;color:inherit}button{cursor:pointer}a{color:inherit}
 /* bands: every section is .dk or .lt. Use var(--fg) var(--soft) var(--line) var(--tint), never new colours */
@@ -11,9 +11,9 @@ button{font:inherit;color:inherit}button{cursor:pointer}a{color:inherit}
 .wrap{width:min(1160px,100% - 40px);margin-inline:auto}
 h2{font-size:calc(clamp(25px,3.7vw,40px)*var(--hs));text-wrap:balance}
 h3{font-size:18px;line-height:1.5;font-weight:700}
-/* headings: heavy and condensed like the BULLETPROOF ANKLE title. Both faces draw small, --hs scales them up */
-html{--hs:1.38;--head:"Beiruti","Readex Pro",Tahoma,sans-serif}html[dir=ltr]{--hs:1.3;--head:"Bebas Neue",Impact,sans-serif}
-h1,h2,#loop .dream h3,#results .who h3,#how .gw h3,#how .end,#inside .lib h3,#fit h3,#pay .rc h3,#close .big{font-family:var(--head);font-weight:900;line-height:1.25;word-spacing:.06em}
+/* headings: bold angular Alexandria for Arabic, Bebas Neue for English — matching athletic strength */
+html{--hs:1.02;--head:"Alexandria","IBM Plex Sans Arabic",Tahoma,sans-serif}html[dir=ltr]{--hs:1.3;--head:"Bebas Neue",Impact,sans-serif}
+h1,h2,#loop .dream h3,#results .who h3,#how .gw h3,#how .end,#inside .lib h3,#fit h3,#pay .rc h3,#close .big{font-family:var(--head);font-weight:900;line-height:1.32;word-spacing:0}
 html[dir=ltr] :is(h1,h2,#loop .dream h3,#results .who h3,#how .gw h3,#how .end,#inside .lib h3,#fit h3,#pay .rc h3,#close .big){font-weight:400;letter-spacing:.02em;line-height:1.12}
 .lead{color:var(--soft);max-width:60ch;margin-top:14px}
 .small{font-size:15px;line-height:1.65;color:var(--soft)}
