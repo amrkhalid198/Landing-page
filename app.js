@@ -24,7 +24,7 @@ document.addEventListener('click',e=>{
   e.preventDefault();stop();
   const from=scrollY;
   const goal=()=>{const y=scrollY;el.scrollIntoView({behavior:'instant'});const g=scrollY;to(y);return g};
-  const end=goal(),time=Math.min(3000,600+Math.sqrt(Math.abs(end-from))*22);
+  const end=goal(),time=Math.min(1300,320+Math.sqrt(Math.abs(end-from))*11);
   if(location.hash!==a.hash)history.pushState(null,'',a.hash);
   let t0;const tick=t=>{t0??=t;const p=Math.min(1,(t-t0)/time);
     if(p<1){to(from+(end-from)*(1-Math.cos(Math.PI*p))/2);raf=requestAnimationFrame(tick)}

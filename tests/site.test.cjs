@@ -161,13 +161,15 @@ for(const P of PAGES){
  test(`${P.lang}: in-page links glide calmly, and a touch or wheel stops them`,async()=>{
   const {context,page,errors}=await open(P.path,{reducedMotion:'no-preference'});try{
    const cta=page.locator('#hero .btn');
-   await cta.click();await page.waitForTimeout(700);
+   await cta.click();await page.waitForTimeout(300);
    const early=await page.evaluate(()=>[scrollY,document.getElementById('plans').getBoundingClientRect().top]);
-   assert.ok(early[0]>0&&early[1]>2000,`already near the plans after 0.7 s: ${early}`);
-   await page.waitForFunction(()=>document.activeElement.id==='plans',null,{timeout:6000});
-   assert.match(page.url(),/#plans$/);assert.ok(await page.evaluate(()=>Math.abs(document.getElementById('plans').getBoundingClientRect().top)<200));
+   assert.ok(early[0]>0&&early[1]>1000,`already near the plans after 0.3 s: ${early}`);
+   await page.waitForFunction(()=>document.activeElement.id==='plans',null,{timeout:4000});
+   assert.match(page.url(),/#plans$/);
+   const hTop=await page.evaluate(()=>document.querySelector('#plans .hd h2').getBoundingClientRect().top);
+   assert.ok(hTop>=0&&hTop<60,`#plans heading landed at ${hTop}`);
    await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));
-   await cta.click();await page.waitForTimeout(500);await page.mouse.wheel(0,1);await page.waitForTimeout(300);
+   await cta.click();await page.waitForTimeout(300);await page.mouse.wheel(0,1);await page.waitForTimeout(300);
    const y=await page.evaluate(()=>scrollY);await page.waitForTimeout(400);assert.ok(Math.abs(await page.evaluate(()=>scrollY)-y)<5);
    assert.deepEqual(errors,[]);
   }finally{await context.close();}

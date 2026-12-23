@@ -66,9 +66,9 @@ html[dir=ltr] .btn.hot svg,html[dir=ltr] #results .to svg,html[dir=ltr] #inside 
 @media(max-width:959px){
 #bar nav{display:none}#bar .in{padding-block:4px}#bar .wm{font-size:22px}
 #bar .btn{position:relative;min-height:36px;padding:4px 16px;font-size:14px;border-radius:9px}#bar .btn::after{content:"";position:absolute;inset:-5px 0}
-html{scroll-padding-top:72px}#plans{scroll-margin-top:-40px}#pay{scroll-margin-top:-154px}
+html{scroll-padding-top:72px}#plans{scroll-margin-top:-156px}#pay{scroll-margin-top:-154px}
 }
-@media(min-width:960px){#plans{scroll-margin-top:-80px}#pay{scroll-margin-top:-160px}}
+@media(min-width:960px){#plans{scroll-margin-top:-180px}#pay{scroll-margin-top:-160px}}
 /* hero */
 #hero{overflow:clip;padding-bottom:52px}
 #hero header{display:flex;align-items:center;justify-content:space-between;padding-top:8px}
