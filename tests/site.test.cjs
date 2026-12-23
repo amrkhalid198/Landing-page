@@ -142,6 +142,16 @@ for(const P of PAGES){
    }finally{await context.close();}
   }
  });
+ test(`${P.lang}: on phones the first screen is all hero, with the bar apart from the title and the button in view`,async()=>{
+  for(const [width,height] of [[375,553],[390,664],[430,740]]){
+   const {context,page}=await open(P.path,{viewport:{width,height}});try{
+    const m=await page.evaluate(()=>{const r=s=>document.querySelector(s).getBoundingClientRect();return {hero:r('#hero').bottom,bar:r('#hero header').bottom,title:r('#hero .wm'),pic:r('#hero .pic').top,btn:r('#hero .btn').bottom};});
+    assert.ok(m.hero>=height,`light section shows at ${width}x${height}`);
+    assert.ok(m.title.top-m.bar>=10&&m.pic>=m.title.bottom,`crowded at ${width}x${height}: ${JSON.stringify(m)}`);
+    if(P.lang==='ar'||width>375)assert.ok(m.btn<=height,`button below the screen at ${width}x${height}`);
+   }finally{await context.close();}
+  }
+ });
  test(`${P.lang}: contact and payment links work without JavaScript`,async()=>{
   const {context,page}=await open(P.path,{javaScriptEnabled:false});try{
    for(const a of await page.locator('[data-wa]').all())assert.match(await a.getAttribute('href'),/^https:\/\/wa\.me\/201017201075$/);
