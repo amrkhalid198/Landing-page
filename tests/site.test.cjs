@@ -129,6 +129,19 @@ for(const P of PAGES){
    assert.deepEqual(errors,[]);
   }finally{await context.close();}
  });
+ test(`${P.lang}: plan name and price start from the reading side, with EGP on the right of the number`,async()=>{
+  for(const width of [390,1440]){
+   const {context,page}=await open(P.path,{width});try{
+    for(const card of await page.locator('.plan').all()){
+     const m=await card.evaluate(c=>{const box=n=>{const r=document.createRange();r.selectNodeContents(n);return r.getBoundingClientRect();},pr=c.querySelector('.pr'),top=c.querySelector('.top').getBoundingClientRect();
+      return {top:[top.left,top.right],name:box(c.querySelector('h3').firstChild),num:box(pr.firstChild),cur:box(pr.querySelector('small'))};});
+     assert.ok(m.cur.left>=m.num.right-4);
+     const edge=P.dir==='rtl'?[m.top[1],m.name.right,m.cur.right]:[m.top[0],m.name.left,m.num.left];
+     for(const x of edge.slice(1))assert.ok(Math.abs(x-edge[0])<8,`${width}px ${edge}`);
+    }
+   }finally{await context.close();}
+  }
+ });
  test(`${P.lang}: contact and payment links work without JavaScript`,async()=>{
   const {context,page}=await open(P.path,{javaScriptEnabled:false});try{
    for(const a of await page.locator('[data-wa]').all())assert.match(await a.getAttribute('href'),/^https:\/\/wa\.me\/201017201075$/);

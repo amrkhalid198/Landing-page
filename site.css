@@ -252,10 +252,15 @@ html[dir=ltr] #inside .ph4 figcaption{text-align:left}
 #plans .hd{text-align:center}#plans .hd .lead{margin-inline:auto}
 #plans .tog{margin:28px auto 32px}
 #plans .two{display:grid;gap:40px;margin-inline:-10px}
-#plans .top{text-align:center}
-#plans .plan{position:relative;border-radius:22px;padding:40px 28px 28px;display:flex;flex-direction:column;border:1.5px solid var(--line);scroll-margin-top:-32px;background:linear-gradient(rgb(245 242 236/.09),transparent 45%) padding-box,linear-gradient(var(--obs),var(--obs)) border-box}
+/* plan name, then a line that fades out towards the far edge */
+#plans .ttl{display:flex;align-items:center;gap:14px}
+#plans .ttl h3{display:flex;align-items:center;gap:14px;flex:1}
+#plans .ttl h3::after{content:"";flex:1;height:1px;background:linear-gradient(to left,currentColor,transparent);opacity:.45}
+html[dir=ltr] #plans .ttl h3::after{background:linear-gradient(to right,currentColor,transparent)}
+#plans .plan{border-radius:22px;padding:32px 28px 28px;display:flex;flex-direction:column;border:1.5px solid var(--line);scroll-margin-top:-32px;background:linear-gradient(rgb(245 242 236/.09),transparent 45%) padding-box,linear-gradient(var(--obs),var(--obs)) border-box}
 #plans h3{font-size:42px;line-height:1.1}
-#plans .pr{display:flex;align-items:center;justify-content:center;gap:10px;font-weight:700;font-size:54px;line-height:1;margin-top:18px;letter-spacing:-.03em}
+/* the currency is on the right of the number in both languages */
+#plans .pr{display:flex;align-items:center;gap:10px;font-weight:700;font-size:54px;line-height:1;margin-top:18px;letter-spacing:-.03em}html[dir=rtl] #plans .pr{justify-content:flex-end}
 #plans .pr small{font:400 25px/1 "Bebas Neue",Impact,sans-serif;letter-spacing:.04em;color:var(--ember)}
 #plans .acc{display:inline-flex;align-items:center;gap:8px;margin-top:22px;padding:6px 16px;border-radius:99px;background:var(--tint);border:1px solid var(--line);font-weight:600;font-size:14px;line-height:1.6}
 #plans .acc svg{flex:none;width:19px;height:19px;fill:none;stroke:var(--ember);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -269,9 +274,10 @@ html[dir=ltr] #inside .ph4 figcaption{text-align:left}
 #plans .plan .btn{width:100%;min-height:52px;font-size:17px;margin-top:26px}
 #plans .vip{border:2px solid var(--ember);box-shadow:0 0 44px rgb(232 102 61/.42);background:radial-gradient(120% 46% at 50% 0,rgb(232 102 61/.4),transparent) padding-box,linear-gradient(var(--obs),var(--obs)) border-box}
 #plans .vip h3{color:var(--ember)}
-#plans .tg{position:absolute;top:0;left:50%;transform:translate(-50%,-50%);white-space:nowrap;background:var(--ember);color:var(--ink);font-weight:700;font-size:14px;line-height:1.6;padding:4px 18px;border-radius:99px}
+#plans .tg{flex:none;white-space:nowrap;background:var(--ember);color:var(--ink);font-weight:700;font-size:14px;line-height:1.6;padding:4px 14px;border-radius:99px}
+@media(max-width:799px){#plans .ttl,#plans .ttl h3{gap:10px}#plans .tg{font-size:13px;padding:3px 10px}}
 #plans .ask{margin-top:28px;text-align:center}
-@media(min-width:800px){#plans .tog{display:none}#plans .two{grid-template-columns:1fr 1fr;gap:0 32px;grid-template-rows:auto 1fr auto auto;margin:60px 0 0}#plans .plan{display:grid;grid-row:span 4;grid-template-rows:subgrid;padding:48px 52px 42px}#plans .plan li{font-size:17px}#plans h3,#plans .vip h3{font-size:52px}#plans .pr{font-size:66px}#plans .pr small{font-size:30px}#plans .ask{margin-top:44px}}
+@media(min-width:800px){#plans .tog{display:none}#plans .two{grid-template-columns:1fr 1fr;gap:0 32px;grid-template-rows:auto 1fr auto auto;margin:60px 0 0}#plans .plan{display:grid;grid-row:span 4;grid-template-rows:subgrid;padding:42px 48px}#plans .plan li{font-size:17px}#plans h3,#plans .vip h3{font-size:52px}#plans .pr{font-size:66px}#plans .pr small{font-size:30px}#plans .ask{margin-top:44px}}
 /* pay */
 #pay .box{max-width:1040px;margin-inline:auto}
 #pay h2{text-align:center}
