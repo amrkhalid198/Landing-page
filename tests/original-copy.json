@@ -1,7 +1,15 @@
 {
   "commit": "4f1980c11508c3ade7607d1c8b753985eaa8e2cf",
-  "sha256": "1d3ba9c98d1c411eca010738308cfcbdd05368251fc6bb34bf3427a0bf51368b",
+  "sha256": {
+    "ar": "408da7b70f89dbdf6544820d658a799621e780dc8588cea0a334c333153e1c96",
+    "en": "d61af562ce337a348fba6e2a5131be1b4da36f61cb22ded86a4eb89cb65af8db"
+  },
   "approvedChanges": [
-    "2026-11-10: VIP is 2,500 EGP; removed 20% discount and crossed-out previous price."
+    "2026-11-10: VIP is 2,500 EGP; removed 20% discount and crossed-out previous price.",
+    "2026-12-20: Added simplified 3-athlete Before & After proof section (#results) for Muhammad, Abdulrahman, and Khalid.",
+    "2026-12-21: Full landing page audit & Hormozi architecture revision — self-hosted fonts, WCAG AA contrast, above-the-fold hero, post-hero sticky nav, frictionless quick-plan switcher, balanced grids, RTL arrows/numerals, and Cloudflare Pages readiness.",
+    "2026-12-21: Humanizer cleanup — removed all em-dashes, en-dashes, artificial ellipses, and distracting CTA notes; fixed BULLETPROOF ANKLE LTR order in sticky bar; simplified FAQ heading to الأسئلة الشائعة; moved #results right below #phases.",
+    "2026-12-21: Full-viewport Hero + unified centered section headings, centered top logo with desktop quick-access navigation bar, WHOOP/Apple section breathing room, and zero dead CSS/vars.",
+    "2026-12-23: Full redesign approved by the owner: new copy, four-colour palette, simplified plan cards, payment steps, and an English page at /en. The hash is now kept per language."
   ]
 }
