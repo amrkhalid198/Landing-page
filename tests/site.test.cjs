@@ -54,13 +54,13 @@ for(const P of PAGES){
   const {context,page,errors}=await open(P.path);const events=[];page.on('request',r=>{if(r.url().endsWith('/api/events'))events.push(r.postDataJSON());});try{
    const has=(name,price)=>new RegExp(`${P.plan}: ${name}\\n${P.amount}: ${price} ${P.currency}`);
    assert.match(await receipt(page),has('Standard',900));
-   assert.equal(await page.locator('[data-pay=card]').getAttribute('href'),'https://paymob.link/DHY34');
+   assert.equal(await page.locator('[data-pay=card]').getAttribute('href'),'https://paymob.link/E9YIw');
    await page.locator('[data-plan=vip]').click();assert.match(page.url(),/#pay$/);assert.match(await receipt(page),has('VIP',2500));
-   assert.equal(await page.locator('[data-pay=card]').getAttribute('href'),'https://paymob.link/k728d');
+   assert.equal(await page.locator('[data-pay=card]').getAttribute('href'),'https://paymob.link/gIAdl');
    await page.reload({waitUntil:'networkidle'});assert.equal(await page.locator('[data-set=vip]').getAttribute('aria-pressed'),'true');
-   assert.equal(await page.locator('[data-pay=card]').getAttribute('href'),'https://paymob.link/k728d');
+   assert.equal(await page.locator('[data-pay=card]').getAttribute('href'),'https://paymob.link/gIAdl');
    await page.locator('[data-set=standard]').click();assert.match(await receipt(page),has('Standard',900));
-   assert.equal(await page.locator('[data-pay=card]').getAttribute('href'),'https://paymob.link/DHY34');
+   assert.equal(await page.locator('[data-pay=card]').getAttribute('href'),'https://paymob.link/E9YIw');
    // the switch above the cards moves between them and does not choose
    await page.locator('[data-go=vip]').click();assert.match(await receipt(page),has('Standard',900));
    await context.route(/paymob|wa\.me/,r=>r.fulfill({body:''}));

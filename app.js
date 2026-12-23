@@ -88,7 +88,7 @@ new IntersectionObserver(e=>{vis4=e[e.length-1].isIntersecting;run4()},{threshol
 // ---- plans and payment ----
 {
 const D=document,$=s=>D.querySelector(s),$$=s=>[...D.querySelectorAll(s)];
-const PL={standard:{n:'Standard',p:900,t:tx('900 جنيه','900 EGP'),card:'https://paymob.link/DHY34'},vip:{n:'VIP',p:2500,t:tx('2,500 جنيه','2,500 EGP'),card:'https://paymob.link/k728d'}},KEY='bp-selected-plan-v1';
+const PL={standard:{n:'Standard',p:900,t:tx('900 جنيه','900 EGP'),card:'https://paymob.link/E9YIw'},vip:{n:'VIP',p:2500,t:tx('2,500 جنيه','2,500 EGP'),card:'https://paymob.link/gIAdl'}},KEY='bp-selected-plan-v1';
 const has=k=>Object.hasOwn(PL,k||'');
 let cur='standard',tm;
 const say=t=>{$('#say').textContent=t};
