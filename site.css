@@ -87,9 +87,9 @@ html{scroll-padding-top:72px}#plans{scroll-margin-top:-40px}#pay{scroll-margin-t
 #hero .sub b{color:var(--chalk)}#hero h1 .w{color:var(--ember);font-size:1.14em}
 #hero .cols{position:relative}#hero .pic{position:relative}#hero .pic::before{content:"";position:absolute;inset:-12% -6%;background:radial-gradient(closest-side,rgb(232 102 61/.42),rgb(232 102 61/.13) 55%,transparent);animation:breathe 4.5s ease-in-out infinite alternate}#hero .pic img{position:relative}@keyframes breathe{from{opacity:.65}to{opacity:1}}
 html[dir=rtl] #hero .cols .wm{text-align:center}@media(min-width:960px){html[dir=rtl] #hero .cols .wm{text-align:right}}
-/* phone: the hero is one full dark screen. lvh covers what shows under a see-through browser bar, svh keeps the button above it */
+/* phone: the hero is one full dark screen. svh keeps the button above the browser bar, and half of the bar area (lvh - svh) is added below it */
 @media(max-width:959px){
-#hero{padding-bottom:0;min-height:100vh;min-height:100lvh}
+#hero{padding-bottom:0;min-height:100vh;min-height:calc(50lvh + 50svh)}
 #hero>.wrap{display:flex;flex-direction:column;min-height:100vh;min-height:100svh}
 #hero header{margin-inline:-20px;padding:8px 20px;border-bottom:1px solid var(--line);background:var(--tint)}
 #hero .logo{height:46px}
