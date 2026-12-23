@@ -82,6 +82,20 @@ html{scroll-padding-top:72px}#plans{scroll-margin-top:-40px}#pay{scroll-margin-t
 #hero .sub b{color:var(--chalk)}#hero h1 .w{color:var(--ember);font-size:1.14em;line-height:1.45}
 #hero .cols{position:relative}#hero .pic{position:relative}#hero .pic::before{content:"";position:absolute;inset:-12% -6%;background:radial-gradient(closest-side,rgb(232 102 61/.42),rgb(232 102 61/.13) 55%,transparent);animation:breathe 4.5s ease-in-out infinite alternate}#hero .pic img{position:relative}@keyframes breathe{from{opacity:.65}to{opacity:1}}
 html[dir=rtl] #hero .cols .wm{text-align:center}@media(min-width:960px){html[dir=rtl] #hero .cols .wm{text-align:right}}
+/* phone: the hero is one full dark screen. lvh covers what shows under a see-through browser bar, svh keeps the button above it */
+@media(max-width:959px){
+#hero{padding-bottom:0;min-height:100vh;min-height:100lvh}
+#hero>.wrap{display:flex;flex-direction:column;min-height:100vh;min-height:100svh}
+#hero header{margin-inline:-20px;padding:8px 20px;border-bottom:1px solid var(--line);background:var(--tint)}
+#hero .logo{height:46px}
+#hero .cols{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;gap:clamp(4px,1.6svh,18px);padding-block:12px 16px}
+#hero .wm,#hero .pic,#hero h1{margin-top:0}
+#hero .wm{font-size:min(12.8vw,84px)}
+#hero h1{font-size:clamp(20px,5.7vw,30px);line-height:1.4}
+#hero .sub{line-height:1.75;margin-block:0 clamp(16px,3.4svh,30px)}
+#hero .btn{min-height:52px}
+}
+@media(max-width:959px) and (orientation:portrait){#hero .pic img{max-height:29svh}}
 /* loop: an arrow travels the track and lights every stop */
 #loop .track{position:relative;margin:30px 0 0;padding:34px 0 46px}
 #loop .path{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
@@ -260,8 +274,8 @@ html[dir=ltr] #plans .ttl h3::after{background:linear-gradient(to right,currentC
 #plans .plan{border-radius:22px;padding:32px 28px 28px;display:flex;flex-direction:column;border:1.5px solid var(--line);scroll-margin-top:-32px;background:linear-gradient(rgb(245 242 236/.09),transparent 45%) padding-box,linear-gradient(var(--obs),var(--obs)) border-box}
 #plans h3{font-size:42px;line-height:1.1}
 /* the currency is on the right of the number in both languages */
-#plans .pr{display:flex;align-items:center;gap:10px;font-weight:700;font-size:54px;line-height:1;margin-top:18px;letter-spacing:-.03em}html[dir=rtl] #plans .pr{justify-content:flex-end}
-#plans .pr small{font:400 25px/1 "Bebas Neue",Impact,sans-serif;letter-spacing:.04em;color:var(--ember)}
+#plans .pr{display:flex;align-items:baseline;gap:10px;font-weight:700;font-size:54px;line-height:1;margin-top:18px;letter-spacing:-.03em}html[dir=rtl] #plans .pr{justify-content:flex-end}
+#plans .pr small{font:400 38px/1 "Bebas Neue",Impact,sans-serif;letter-spacing:.04em;color:var(--ember)}
 #plans .acc{display:inline-flex;align-items:center;gap:8px;margin-top:22px;padding:6px 16px;border-radius:99px;background:var(--tint);border:1px solid var(--line);font-weight:600;font-size:14px;line-height:1.6}
 #plans .acc svg{flex:none;width:19px;height:19px;fill:none;stroke:var(--ember);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #plans .for{border-top:1px solid var(--line);margin-top:26px;padding-top:20px;font-size:15px;line-height:1.8;color:var(--soft)}#plans .for b{color:var(--fg)}
@@ -277,7 +291,7 @@ html[dir=ltr] #plans .ttl h3::after{background:linear-gradient(to right,currentC
 #plans .tg{flex:none;white-space:nowrap;background:var(--ember);color:var(--ink);font-weight:700;font-size:14px;line-height:1.6;padding:4px 14px;border-radius:99px}
 @media(max-width:799px){#plans .ttl,#plans .ttl h3{gap:10px}#plans .tg{font-size:13px;padding:3px 10px}}
 #plans .ask{margin-top:28px;text-align:center}
-@media(min-width:800px){#plans .tog{display:none}#plans .two{grid-template-columns:1fr 1fr;gap:0 32px;grid-template-rows:auto 1fr auto auto;margin:60px 0 0}#plans .plan{display:grid;grid-row:span 4;grid-template-rows:subgrid;padding:42px 48px}#plans .plan li{font-size:17px}#plans h3,#plans .vip h3{font-size:52px}#plans .pr{font-size:66px}#plans .pr small{font-size:30px}#plans .ask{margin-top:44px}}
+@media(min-width:800px){#plans .tog{display:none}#plans .two{grid-template-columns:1fr 1fr;gap:0 32px;grid-template-rows:auto 1fr auto auto;margin:60px 0 0}#plans .plan{display:grid;grid-row:span 4;grid-template-rows:subgrid;padding:42px 48px}#plans .plan li{font-size:17px}#plans h3,#plans .vip h3{font-size:52px}#plans .pr{font-size:66px}#plans .pr small{font-size:46px}#plans .ask{margin-top:44px}}
 /* pay */
 #pay .box{max-width:1040px;margin-inline:auto}
 #pay h2{text-align:center}
