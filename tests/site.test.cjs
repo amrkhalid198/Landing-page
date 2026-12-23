@@ -47,6 +47,8 @@ for(const P of PAGES){
    for(const s of ['[property="og:image"]','[name="twitter:image"]'])assert.equal(await page.locator(s).getAttribute('content'),ORIGIN+'hero-ankle-aligned.jpg');
    assert.equal((await page.request.get(url+'hero-ankle-aligned.jpg')).status(),200);
    assert.ok(await page.evaluate(()=>document.fonts.check('600 16px "Readex Pro"')&&document.fonts.check('20px "Bebas Neue"')));
+   assert.match(await page.locator('#hero h1').evaluate(e=>getComputedStyle(e).fontFamily),P.lang==='ar'?/^"?Beiruti/:/^"?Bebas Neue/);
+   if(P.lang==='ar')assert.ok(await page.evaluate(()=>[...document.fonts].some(f=>/Beiruti/.test(f.family)&&f.status==='loaded')));
    assert.equal(await page.locator('a[href^="http:"]').count(),0);
   }finally{await context.close();}
  });
@@ -155,6 +157,20 @@ for(const P of PAGES){
     if(P.lang==='ar'||width>375)assert.ok(m.btn<=height,`button below the screen at ${width}x${height}`);
    }finally{await context.close();}
   }
+ });
+ test(`${P.lang}: in-page links glide calmly, and a touch or wheel stops them`,async()=>{
+  const {context,page,errors}=await open(P.path,{reducedMotion:'no-preference'});try{
+   const cta=page.locator('#hero .btn');
+   await cta.click();await page.waitForTimeout(700);
+   const early=await page.evaluate(()=>[scrollY,document.getElementById('plans').getBoundingClientRect().top]);
+   assert.ok(early[0]>0&&early[1]>2000,`already near the plans after 0.7 s: ${early}`);
+   await page.waitForFunction(()=>document.activeElement.id==='plans',null,{timeout:6000});
+   assert.match(page.url(),/#plans$/);assert.ok(await page.evaluate(()=>Math.abs(document.getElementById('plans').getBoundingClientRect().top)<200));
+   await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));
+   await cta.click();await page.waitForTimeout(500);await page.mouse.wheel(0,1);await page.waitForTimeout(300);
+   const y=await page.evaluate(()=>scrollY);await page.waitForTimeout(400);assert.ok(Math.abs(await page.evaluate(()=>scrollY)-y)<5);
+   assert.deepEqual(errors,[]);
+  }finally{await context.close();}
  });
  test(`${P.lang}: contact and payment links work without JavaScript`,async()=>{
   const {context,page}=await open(P.path,{javaScriptEnabled:false});try{

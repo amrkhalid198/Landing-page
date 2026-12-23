@@ -11,6 +11,28 @@ function track(name,data){
 // the language link keeps campaign parameters
 if(location.search)for(const a of document.querySelectorAll('a[hreflang]'))a.search=location.search;
 
+// Links inside the page glide at an even, calm pace (the browser's own smooth scroll rushes long distances).
+// Any touch, wheel or key press hands the page straight back to the visitor.
+{
+const calm=matchMedia('(prefers-reduced-motion:reduce)');let raf=0;
+const to=y=>scrollTo({top:y,behavior:'instant'});
+const stop=()=>{cancelAnimationFrame(raf);raf=0};
+for(const n of['wheel','touchstart','keydown','mousedown'])addEventListener(n,stop,{passive:true});
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="#"]:not(#skip)');if(!a||calm.matches||e.ctrlKey||e.metaKey||e.shiftKey)return;
+  const el=document.getElementById(a.hash.slice(1));if(!el)return;
+  e.preventDefault();stop();
+  const from=scrollY;
+  const goal=()=>{const y=scrollY;el.scrollIntoView({behavior:'instant'});const g=scrollY;to(y);return g};
+  const end=goal(),time=Math.min(3000,600+Math.sqrt(Math.abs(end-from))*22);
+  if(location.hash!==a.hash)history.pushState(null,'',a.hash);
+  let t0;const tick=t=>{t0??=t;const p=Math.min(1,(t-t0)/time);
+    if(p<1){to(from+(end-from)*(1-Math.cos(Math.PI*p))/2);raf=requestAnimationFrame(tick)}
+    else{raf=0;to(goal());if(!el.hasAttribute('tabindex'))el.tabIndex=-1;el.focus({preventScroll:true})}};
+  raf=requestAnimationFrame(tick);
+});
+}
+
 // ---- top of the page: bar, loop, results video ----
 {
 const $=s=>document.querySelector(s),bar=$('#bar'),nav=bar.querySelector('nav'),seen={};

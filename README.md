@@ -5,7 +5,7 @@ Two static pages with the same design: `index.html` (Arabic, right to left, serv
 Design rules from the owner:
 
 - Four colours only: #0E1012 (dark sections), #F5F2EC (light sections), #E8663D (every call-to-action button, the word INJURY, highlights; never another shade) and #111315 (text on light). Payment logos keep their brand colours.
-- Readex Pro for text and Bebas Neue for display, both self-hosted in `fonts/`.
+- Headings use a heavy condensed face to match the BULLETPROOF ANKLE title: Beiruti Black in Arabic, Bebas Neue in English. Text is Readex Pro. All are self-hosted in `fonts/`.
 - To add an athlete, copy one `<article class="ath">` in `#results`, in both pages.
 
 How it behaves: the plan chosen on a card or in the payment switch is kept for the browser tab and goes into the WhatsApp receipt message. `/?plan=vip` opens with VIP chosen. The language link keeps campaign parameters. The app screens and the four phases move by themselves, except for visitors who ask for reduced motion. FAQs, payment links and WhatsApp links work without JavaScript. `api/events.js` keeps privacy-limited interaction logs (plan, payment and receipt clicks).
