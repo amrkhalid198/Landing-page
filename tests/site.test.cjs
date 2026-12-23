@@ -81,12 +81,94 @@ test('FAQs and contact/payment links work without JavaScript',async()=>{
   await page.locator('[data-select-plan=vip]').click();assert.match(page.url(),/#pay-methods$/);
  }finally{await context.close();}
 });
+test('athlete before/after proof section loads images, dunk video and keyboard-accessible controls',async()=>{
+ const {context,page}=await open(1440,{reducedMotion:'no-preference'});try{
+  assert.equal(await page.locator('#results .proof-card').count(),3);
+  for(const img of await page.locator('#results .proof-frame img').all()){
+   await img.evaluate(async el=>{el.loading='eager';await el.decode();});
+   assert.deepEqual(await img.evaluate(el=>[el.naturalWidth,el.naturalHeight]),[900,1200]);
+  }
+  const proofImg=page.locator('#results .proof-frame img').first();
+  await proofImg.scrollIntoViewIfNeeded();
+  await proofImg.focus();await page.keyboard.press('Enter');
+  assert.equal(await page.locator('#image-dialog').evaluate(el=>el.open),true);
+  await page.keyboard.press('Escape');
+  const toggle=page.locator('[data-video-toggle]');
+  assert.equal(await toggle.count(),1);
+  const video=page.locator('#results video');
+  await video.scrollIntoViewIfNeeded();
+  await video.evaluate(el=>new Promise(r=>{if(el.readyState>=1)r();else el.addEventListener('loadedmetadata',()=>r(),{once:true});}));
+  assert.deepEqual(await video.evaluate(el=>[el.videoWidth,el.videoHeight]),[720,1280]);
+  await video.evaluate(async el=>{if(el.paused)await el.play();});
+  assert.equal(await video.evaluate(el=>el.paused),false);
+  await toggle.click();
+  assert.equal(await video.evaluate(el=>el.paused),true);
+  assert.equal(await toggle.getAttribute('aria-pressed'),'true');
+  await toggle.click();
+  await page.waitForFunction(()=>!document.querySelector('#results video').paused);
+  assert.equal(await toggle.getAttribute('aria-pressed'),'false');
+ }finally{await context.close();}
+});
+test('self-hosted fonts, post-hero sticky nav, and payment quick-plan switcher work cleanly',async()=>{
+ const ctx=await browser.newContext({viewport:{width:1440,height:900},reducedMotion:'reduce'});
+ const page=await ctx.newPage();
+ const extFontReqs=[];
+ page.on('request',req=>{if(/fonts\.google|fonts\.gstatic/i.test(req.url()))extFontReqs.push(req.url());});
+ try{
+  await page.goto(process.env.RELEASE_URL||url,{waitUntil:'networkidle'});
+  assert.deepEqual(extFontReqs,[]);
+  assert.equal(await page.locator('#sticky-nav').evaluate(el=>el.classList.contains('is-visible')),false);
+  assert.equal(await page.locator('.sticky-brand').evaluate(el=>getComputedStyle(el).direction),'ltr');
+  assert.equal(await page.evaluate(()=>/[—–]/.test(document.body.innerText)),false);
+  assert.ok(await page.evaluate(()=>document.getElementById('phases').compareDocumentPosition(document.getElementById('results'))&Node.DOCUMENT_POSITION_FOLLOWING));
+  await page.locator('#phases').scrollIntoViewIfNeeded();
+  await page.waitForFunction(()=>document.getElementById('sticky-nav').classList.contains('is-visible'));
+  await page.locator('#payment').scrollIntoViewIfNeeded();
+  await page.waitForFunction(()=>!document.getElementById('sticky-nav').classList.contains('is-visible'));
+  await page.locator('[data-quick-plan="vip"]').click();
+  assert.match(await page.locator('#pay-selected-summary').textContent(),/VIP.*2,500 EGP/);
+  assert.equal(await page.locator('.plan-card-vip').evaluate(el=>el.classList.contains('is-selected')),true);
+  assert.match(decodeURIComponent(await page.locator('[data-receipt-link]').getAttribute('href')),/الباقة: VIP\nالمبلغ: 2500/);
+ }finally{await ctx.close();}
+});
+test('every nav link, CTA button, phase detail, lightbox and unified section heading works cleanly',async()=>{
+ const {context,page}=await open(1440);const errors=[];page.on('pageerror',e=>errors.push(e.message));try{
+  const heads=await page.locator('.sec-head').evaluateAll(els=>els.map(el=>getComputedStyle(el).textAlign));
+  assert.ok(heads.length>=13&&heads.every(a=>a==='center'),`Expected all section headers centered, got ${JSON.stringify(heads)}`);
+  for(const href of ['#phases','#results','#screens','#faq']){
+   await page.locator(`.hero-nav-links a[href="${href}"]`).click();
+   assert.ok(await page.evaluate(()=>scrollY>100));
+   await page.evaluate(()=>window.scrollTo(0,0));
+  }
+  await page.locator('.hero-nav-cta').click();
+  assert.ok(await page.evaluate(()=>Math.abs(document.getElementById('price').getBoundingClientRect().top)<200));
+  await page.evaluate(()=>window.scrollTo(0,0));
+  for(const cta of await page.locator('.cta-btn-clean').all()){
+   await cta.scrollIntoViewIfNeeded();await cta.click();
+   assert.ok(await page.evaluate(()=>Math.abs(document.getElementById('price').getBoundingClientRect().top)<200));
+  }
+  assert.equal(await page.locator('.phase-detail').count(),4);
+  for(const det of await page.locator('.phase-detail').all()){
+   await det.locator('summary').click();assert.notEqual(await det.getAttribute('open'),null);
+   await det.locator('summary').click();assert.equal(await det.getAttribute('open'),null);
+  }
+  for(const img of await page.locator('#screens .shot-card img').all()){
+   await img.click();assert.equal(await page.locator('#image-dialog').evaluate(el=>el.open),true);
+   await page.locator('#image-dialog .dialog-close').click();assert.equal(await page.locator('#image-dialog').evaluate(el=>el.open),false);
+  }
+  await page.locator('[data-quick-plan=standard]').click();assert.equal(await page.locator('[data-select-plan=standard]').getAttribute('aria-current'),'true');
+  await page.locator('[data-quick-plan=vip]').click();assert.equal(await page.locator('[data-select-plan=vip]').getAttribute('aria-current'),'true');
+  assert.deepEqual(errors,[]);
+ }finally{await context.close();}
+});
 test('restored phone/tablet/desktop layout loads all images without page overflow or script errors',async()=>{
  const out=process.env.SCREENSHOT_DIR||path.resolve(__dirname,'../../restored-preview');fs.mkdirSync(out,{recursive:true});
  for(const width of [320,390,768,1440]){
   const {context,page}=await open(width);const errors=[];page.on('pageerror',e=>errors.push(e.message));try{
    await page.evaluate(async()=>{for(const img of document.images)if(img.getAttribute('src')){img.loading='eager';await img.decode();}});
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+   const pad=await page.locator('#phases .sec').evaluate(el=>{const s=getComputedStyle(el);return {top:parseFloat(s.paddingTop),bot:parseFloat(s.paddingBottom),left:parseFloat(s.paddingLeft),right:parseFloat(s.paddingRight)};});
+   assert.ok(pad.top>=60&&pad.bot>=60&&pad.left>=14&&pad.right>=14,`Expected breathing padding at ${width}px, got ${JSON.stringify(pad)}`);
    await page.screenshot({path:path.join(out,`hero-${width}.png`)});
    await page.locator('#payment').screenshot({path:path.join(out,`payment-${width}.png`)});
    assert.deepEqual(errors,[]);
