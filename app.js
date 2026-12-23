@@ -88,7 +88,7 @@ new IntersectionObserver(e=>{vis4=e[e.length-1].isIntersecting;run4()},{threshol
 // ---- plans and payment ----
 {
 const D=document,$=s=>D.querySelector(s),$$=s=>[...D.querySelectorAll(s)];
-const PL={standard:{n:'Standard',p:900,t:tx('900 جنيه','900 EGP')},vip:{n:'VIP',p:2500,t:tx('2,500 جنيه','2,500 EGP')}},KEY='bp-selected-plan-v1';
+const PL={standard:{n:'Standard',p:900,t:tx('900 جنيه','900 EGP'),card:'https://paymob.link/DHY34'},vip:{n:'VIP',p:2500,t:tx('2,500 جنيه','2,500 EGP'),card:'https://paymob.link/k728d'}},KEY='bp-selected-plan-v1';
 const has=k=>Object.hasOwn(PL,k||'');
 let cur='standard',tm;
 const say=t=>{$('#say').textContent=t};
@@ -97,6 +97,7 @@ function render(){
   const p=PL[cur];
   $('#pay .tog').dataset.on=cur;
   for(const b of $$('[data-set]'))b.setAttribute('aria-pressed',b.dataset.set===cur);
+  const card=$('[data-pay=card]');if(card)card.href=p.card;
   const plan=tx(`\nالباقة: ${p.n}\nالمبلغ: ${p.p} جنيه`,`\nPlan: ${p.n}\nAmount: ${p.p} EGP`);
   const T={
     receipt:tx(`السلام عليكم، عايز أفعّل اشتراكي في Bulletproof Ankle.${plan}\nهرفق إيصال الدفع للمراجعة.`,`Hello, I would like to activate my Bulletproof Ankle subscription.${plan}\nI am attaching the payment receipt.`),
