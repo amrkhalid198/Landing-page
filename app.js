@@ -47,17 +47,17 @@ nav.querySelectorAll('a').forEach(a=>{const on=a.hash==='#'+of[e.target.id];on?a
 if(on){const r=a.getBoundingClientRect(),n=nav.getBoundingClientRect();nav.scrollBy({left:r.left+r.width/2-n.left-n.width/2,behavior:calm?'auto':'smooth'})}})}),{rootMargin:'-40% 0px -59% 0px'});
 Object.keys(of).forEach(i=>{const e=document.getElementById(i);e&&cur.observe(e)});
 /* loop runner */
-{const tr=$('#loop .track'),ol=tr.querySelector('ol'),li=[...ol.children],[base,on]=tr.querySelectorAll('.path>path'),g=tr.querySelector('.path g');let len=0,at=[],raf=0,t0=0,see=false;
+{const tr=$('#loop .track'),ol=tr.querySelector('ol'),li=[...ol.children],[base,on]=tr.querySelectorAll('.path>path'),g=tr.querySelector('.path g');let len=0,at=[],rad=33,raf=0,t0=0,see=false;
 const ltr=document.documentElement.dir==='ltr';
-const build=()=>{const R=tr.getBoundingClientRect(),c=li.map(l=>{const r=l.firstElementChild.getBoundingClientRect(),x=r.left+r.width/2-R.left;return[ltr?R.width-x:x,r.top+r.height/2-R.top]}),W=R.width,H=R.height,r=34;let d,run;
+const build=()=>{const R=tr.getBoundingClientRect(),c=li.map(l=>{const r=l.firstElementChild.getBoundingClientRect(),x=r.left+r.width/2-R.left;return[ltr?R.width-x:x,r.top+r.height/2-R.top]}),W=R.width,H=R.height,r=34;rad=li[0].firstElementChild.offsetWidth/2||33;let d,run;
 if(innerWidth<768){const x=c[0][0],y=c[0][1],l=2,b=H-1,t=2;d=`M${x} ${y}V${b-r}Q${x} ${b} ${x-r} ${b}H${l+r}Q${l} ${b} ${l} ${b-r}V${t+r}Q${l} ${t} ${l+r} ${t}H${x-r}Q${x} ${t} ${x} ${t+r}V${y}`;run=c.map(p=>p[1]-y)}
 else{const x=c[0][0],y=c[0][1],e=c[4][0],b=H-1,l=2,q=W-2;d=`M${x} ${y}H${l+r}Q${l} ${y} ${l} ${y+r}V${b-r}Q${l} ${b} ${l+r} ${b}H${q-r}Q${q} ${b} ${q} ${b-r}V${y+r}Q${q} ${y} ${q-r} ${y}H${x}`;run=c.map(p=>x-p[0])}
-base.setAttribute('d',d);on.setAttribute('d',d);len=base.getTotalLength();at=run;on.style.strokeDasharray=len;draw(calm?at[4]/len:0)};
+base.setAttribute('d',d);on.setAttribute('d',d);len=base.getTotalLength();at=run;on.style.strokeDasharray=len;draw(calm?at[4]/len:rad/len)};
 const draw=p=>{const s=p*len,a=base.getPointAtLength(Math.max(0,s-2)),z=base.getPointAtLength(Math.min(len,s+2));on.style.strokeDashoffset=len-s;
 g.setAttribute('transform',`translate(${(a.x+z.x)/2} ${(a.y+z.y)/2}) rotate(${Math.atan2(z.y-a.y,z.x-a.x)*180/Math.PI})`);
-let k=-1;at.forEach((v,i)=>{if(s>=v-30)k=i});li.forEach((l,i)=>{l.classList.toggle('lit',i<=k);l.classList.toggle('now',i===k&&s<at[k]+40)})};
-/* 0-65% of the lap passes the five stops, the rest is the way back */
-const tick=n=>{if(!see){raf=0;return}t0||=n;const q=((n-t0)%8500)/8500,m=at[4]/len;draw(q<.65?m*q/.65:q<.96?m+(1-m)*(q-.65)/.31:1);raf=requestAnimationFrame(tick)};
+let k=-1;at.forEach((v,i)=>{if(s>=v-30)k=i});li.forEach((l,i)=>{l.classList.toggle('lit',i<=k);l.classList.toggle('now',i===k&&s<at[k]+rad+26)})};
+/* 0-65% of the lap passes the five stops, 65-100% returns straight to stop 1 and resets immediately with zero pause */
+const tick=n=>{if(!see){raf=0;return}t0||=n;const q=((n-t0)%8000)/8000,s0=rad,s1=Math.max(at[4],len-rad),m=at[4];const s=q<.65?s0+(m-s0)*q/.65:m+(s1-m)*(q-.65)/.35;draw(s/len);raf=requestAnimationFrame(tick)};
 new ResizeObserver(build).observe(tr);document.fonts?.ready.then(build);
 if(!calm)new IntersectionObserver(e=>{see=e[e.length-1].isIntersecting;if(see&&!raf){t0=0;raf=requestAnimationFrame(tick)}},{threshold:.15}).observe(tr)}
 /* dunk */
