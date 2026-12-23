@@ -8,7 +8,7 @@ function createServer() {
     const pathname = new URL(req.url, 'http://localhost').pathname;
     if (pathname === '/api/events') { res.writeHead(204).end(); return; }
     let file;
-    try { file = path.resolve(root, '.' + decodeURIComponent(pathname === '/' ? '/index.html' : pathname)); } catch { res.writeHead(400).end(); return; }
+    try { file = path.resolve(root, '.' + decodeURIComponent(pathname === '/' ? '/index.html' : path.extname(pathname) ? pathname : pathname + '.html')); } catch { res.writeHead(400).end(); return; }
     if (!file.startsWith(root + path.sep) || /(?:^|[\\/])\./.test(path.relative(root, file))) { res.writeHead(403).end(); return; }
     fs.stat(file, (err, stat) => {
       if (err || !stat.isFile()) { res.writeHead(404).end(); return; }

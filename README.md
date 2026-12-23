@@ -1,13 +1,17 @@
 # Bulletproof Ankle landing page
 
-The design and page copy are restored from commit 4f1980c11508c3ade7607d1c8b753985eaa8e2cf at the owner's request. Original CSS is inline in index.html. The previous redesign stylesheet is unused.
+Two static pages with the same design: `index.html` (Arabic, right to left, served at `/`) and `en.html` (English, left to right, served at `/en`). Both use `site.css` and `app.js`. Every change to one page must be made in the other; `npm test` compares their structure.
 
-Retained functional improvements: native keyboard FAQs, preserved URL query strings and anchors, selected-plan persistence and precise receipt messages, truthful clipboard failure handling, HTTPS wallet links, screenshot enlargement, and privacy-limited interaction logs through api/events.js. No forced page-load scroll reset. WhatsApp links have HTML fallbacks.
+Design rules from the owner:
 
-hero-ankle-aligned.webp is the corrected hero artwork. hero-ankle-aligned.jpg shows the same artwork on the dark page background for social previews. Open Graph and Twitter tags point to the versioned JPEG. Sharing services can retain cached cards until they refresh.
+- Four colours only: #0E1012 (dark sections), #F5F2EC (light sections), #E8663D (every call-to-action button, the word INJURY, highlights; never another shade) and #111315 (text on light). Payment logos keep their brand colours.
+- Readex Pro for text and Bebas Neue for display, both self-hosted in `fonts/`.
+- To add an athlete, copy one `<article class="ath">` in `#results`, in both pages.
 
-Built-in image-editing prompt: Align the shin tops, ankle heights and sole baselines, keeping natural equal proportions, the injured/armored comparison, orange arrow and diagonal divider, original illustration style and transparent background. The edited PNG was resized and exported without further composition changes.
+How it behaves: the plan chosen on a card or in the payment switch is kept for the browser tab and goes into the WhatsApp receipt message. `/?plan=vip` opens with VIP chosen. The language link keeps campaign parameters. The app screens and the four phases move by themselves, except for visitors who ask for reduced motion. FAQs, payment links and WhatsApp links work without JavaScript. `api/events.js` keeps privacy-limited interaction logs (plan, payment and receipt clicks).
 
-No review form or invented testimonials are displayed. The owner will supply approved quotes, locations, sports and optional photos for manual review cards later. No enrollment counter is displayed in the restored design.
+`hero-ankle-aligned.jpg` is the social preview image. Sharing services can retain cached cards until they refresh.
 
-Use Node 22+: npm ci, npx playwright install chromium, npm test, npm run preview. Production: https://landing-page-five-pied-29.vercel.app/ . Vercel serves the static root with no build command. When changing domains, update canonical, Open Graph, Twitter, robots.txt and sitemap.xml together. The payment provider links do not verify payment or create plan-specific sessions; the selected plan and amount are carried into the receipt message.
+No review form, invented testimonials or enrolment counter is displayed. The owner will supply approved quotes later.
+
+Use Node 22+: npm ci, npx playwright install chromium, npm test, npm run preview. Production: https://landing-page-five-pied-29.vercel.app/ . Vercel serves the static root with no build command. When changing domains, update canonical, Open Graph, Twitter, hreflang links in both pages, robots.txt and sitemap.xml together. The payment provider links do not verify payment or create plan-specific sessions; the selected plan and amount are carried into the receipt message.
