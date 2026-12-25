@@ -1,7 +1,7 @@
 {
   "commit": "4f1980c11508c3ade7607d1c8b753985eaa8e2cf",
   "sha256": {
-    "ar": "8093afc8626550061ecf5de4349d6d92a2200de3c71005b011fc34ba7b777b49",
+    "ar": "fabe28382a668441397f3e4db9af55d0aa4105008162cb68f02cdf336ae413f8",
     "en": "1f397ee324113fd50d8bcb5e2101274abc7943d36c67574750301bfb8bc05549"
   },
   "approvedChanges": [
@@ -15,6 +15,7 @@
     "2026-12-25: Added 3rd athlete card (Sajjad, Football · Iraq) with studio-cleaned before photo and muted skills clip.",
     "2026-12-25: Updated coach title from Sports Rehabilitation to Sports Physiotherapist.",
     "2026-12-25: Reverted coach title to Sports Rehabilitation, added Terms & Medical Disclaimer pages/links, 3 orange footer social buttons, bottom-left floating WhatsApp button, desktop full-screen hero spacing, and two-tone sticky bar wordmark.",
-    "2026-12-25: Shortened Arabic terms link label to الشروط والأحكام."
+    "2026-12-25: Shortened Arabic terms link label to الشروط والأحكام.",
+    "2026-12-25: Polished Arabic footer medical disclaimer phrasing."
   ]
 }
