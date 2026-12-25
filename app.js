@@ -60,13 +60,15 @@ let k=-1;at.forEach((v,i)=>{if(s>=v-30)k=i});li.forEach((l,i)=>{l.classList.togg
 const tick=n=>{if(!see){raf=0;return}t0||=n;const q=((n-t0)%8000)/8000,s0=rad,s1=Math.max(at[4],len-rad),m=at[4];const s=q<.65?s0+(m-s0)*q/.65:m+(s1-m)*(q-.65)/.35;draw(s/len);raf=requestAnimationFrame(tick)};
 new ResizeObserver(build).observe(tr);document.fonts?.ready.then(build);
 if(!calm)new IntersectionObserver(e=>{see=e[e.length-1].isIntersecting;if(see&&!raf){t0=0;raf=requestAnimationFrame(tick)}},{threshold:.15}).observe(tr)}
-/* dunk */
-const v=$('#dunk'),b=$('#results .pp');let stop=calm;v.muted=true;
-const play=()=>{const p=v.play();p&&p.catch(()=>{})};
-const ui=()=>{b.classList.toggle('playing',!v.paused);b.setAttribute('aria-label',v.paused?tx('شغّل الفيديو','Play the video'):tx('وقّف الفيديو','Pause the video'))};
-v.addEventListener('play',ui);v.addEventListener('pause',ui);
-b.addEventListener('click',()=>{if(v.paused){stop=false;play()}else{stop=true;v.pause()}});
-new IntersectionObserver(es=>{const e=es[es.length-1];if(!e.isIntersecting)v.pause();else if(!stop)play()},{threshold:.35}).observe(v);
+/* results videos */
+for(const v of document.querySelectorAll('#results video')){
+  const b=v.parentElement.querySelector('.pp');let stop=calm;v.muted=true;
+  const play=()=>{const p=v.play();p&&p.catch(()=>{})};
+  const ui=()=>{b.classList.toggle('playing',!v.paused);b.setAttribute('aria-label',v.paused?tx('شغّل الفيديو','Play the video'):tx('وقّف الفيديو','Pause the video'))};
+  v.addEventListener('play',ui);v.addEventListener('pause',ui);
+  b.addEventListener('click',()=>{if(v.paused){stop=false;play()}else{stop=true;v.pause()}});
+  new IntersectionObserver(es=>{const e=es[es.length-1];if(!e.isIntersecting)v.pause();else if(!stop)play()},{threshold:.35}).observe(v);
+}
 }
 
 // ---- app screens and the four phases ----

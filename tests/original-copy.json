@@ -1,8 +1,8 @@
 {
   "commit": "4f1980c11508c3ade7607d1c8b753985eaa8e2cf",
   "sha256": {
-    "ar": "412b9b23e7d7a432eb18a51c9682aecdcc93bcd3802d22c51d309490229d3fc4",
-    "en": "bf2741958b4551f457ed24bbec9feaa51ad530b671ad9b9276e312681f995820"
+    "ar": "1e4d6767186a0d2ba61e7b32562828414fc33f61117d53c488c1063b335cac8c",
+    "en": "0f3bbcefd33f90025c899126cac6253b179c9dfd45a6fa3536060e3cc7d827e5"
   },
   "approvedChanges": [
     "2026-11-10: VIP is 2,500 EGP; removed 20% discount and crossed-out previous price.",
@@ -11,6 +11,8 @@
     "2026-12-21: Humanizer cleanup — removed all em-dashes, en-dashes, artificial ellipses, and distracting CTA notes; fixed BULLETPROOF ANKLE LTR order in sticky bar; simplified FAQ heading to الأسئلة الشائعة; moved #results right below #phases.",
     "2026-12-21: Full-viewport Hero + unified centered section headings, centered top logo with desktop quick-access navigation bar, WHOOP/Apple section breathing room, and zero dead CSS/vars.",
     "2026-12-23: Full redesign approved by the owner: new copy, four-colour palette, simplified plan cards, payment steps, and an English page at /en. The hash is now kept per language.",
-    "2026-12-23: Plan name with a line beside it, tag moved next to the VIP name (same words, new order)."
+    "2026-12-23: Plan name with a line beside it, tag moved next to the VIP name (same words, new order).",
+    "2026-12-25: Added 3rd athlete card (Sajjad, Football · Iraq) with studio-cleaned before photo and muted skills clip.",
+    "2026-12-25: Updated coach title from Sports Rehabilitation to Sports Physiotherapist."
   ]
 }

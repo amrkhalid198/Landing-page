@@ -127,11 +127,13 @@ for(const P of PAGES){
    for(const n of [2,3])await page.waitForFunction(n=>document.querySelector(`#how .ph li:nth-child(${n})`).classList.contains('on'),n,{timeout:6000});
    await page.locator('#inside .row').evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}));
    await page.waitForFunction(()=>document.querySelector('#inside .c').textContent==='2',null,{timeout:8000});
-   const video=page.locator('#dunk'),toggle=page.locator('#results .pp');
-   await video.evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}));
-   await page.waitForFunction(()=>!document.querySelector('#dunk').paused);
-   await toggle.click();assert.equal(await video.evaluate(e=>e.paused),true);
-   await toggle.click();await page.waitForFunction(()=>!document.querySelector('#dunk').paused);
+   for(const id of ['dunk','football']){
+    const video=page.locator(`#${id}`),toggle=page.locator(`#${id} + .pp`);
+    await video.evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}));
+    await page.waitForFunction(i=>!document.getElementById(i).paused,id);
+    await toggle.click();assert.equal(await video.evaluate(e=>e.paused),true);
+    await toggle.click();await page.waitForFunction(i=>!document.getElementById(i).paused,id);
+   }
    assert.deepEqual(errors,[]);
   }finally{await context.close();}
  });
